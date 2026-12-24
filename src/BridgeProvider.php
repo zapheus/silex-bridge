@@ -3,49 +3,51 @@
 namespace Zapheus\Bridge\Silex;
 
 use Pimple\Container;
-use Zapheus\Container\WritableInterface;
-use Zapheus\Provider\ProviderInterface;
+use Zapheus\Contract\Container\Writable;
+use Zapheus\Contract\Provider\Provider;
 
 /**
- * Bridge Provider
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class BridgeProvider implements ProviderInterface
+class BridgeProvider implements Provider
 {
     const CONTAINER = 'Pimple\Container';
 
     /**
      * @var \Pimple\ServiceProviderInterface[]
      */
-    protected $providers;
+    protected $items;
 
     /**
      * Initializes the provider instance.
      *
-     * @param \Pimple\ServiceProviderInterface[] $providers
+     * @param \Pimple\ServiceProviderInterface[] $items
      */
-    public function __construct($providers)
+    public function __construct(array $items)
     {
-        $this->providers = $providers;
+        $this->items = $items;
     }
 
     /**
      * Registers the bindings in the container.
      *
-     * @param  \Zapheus\Container\WritableInterface $container
-     * @return \Zapheus\Container\ContainerInterface
+     * @param \Zapheus\Contract\Container\Writable $container
+     *
+     * @return \Zapheus\Contract\Container\Writable
      */
-    public function register(WritableInterface $container)
+    public function register(Writable $container)
     {
         $pimple = $this->defaults(new Container);
 
+        /** @var \Zapheus\Contract\Provider\Config */
         $config = $container->get(self::CONFIG);
 
-        $silex = $config->get('silex', array(), true);
+        /** @var array<string, mixed> */
+        $silex = $config->get('silex', array());
 
-        foreach ((array) $silex as $key => $value)
+        foreach ($silex as $key => $value)
         {
             if (isset($pimple[$key]))
             {
@@ -53,18 +55,21 @@ class BridgeProvider implements ProviderInterface
             }
         }
 
-        foreach ($this->providers as $provider)
+        foreach ($this->items as $item)
         {
-            $provider->register($pimple);
+            $item->register($pimple);
         }
 
-        return $container->set(self::CONTAINER, $pimple);
+        $container->set(self::CONTAINER, $pimple);
+
+        return $container;
     }
 
     /**
      * Returns a Pimple container with default parameters.
      *
-     * @param  \Pimple\Container $pimple
+     * @param \Pimple\Container $pimple
+     *
      * @return \Pimple\Container
      */
     protected function defaults(Container $pimple)

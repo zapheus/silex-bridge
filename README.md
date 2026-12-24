@@ -23,14 +23,27 @@ use Acme\Providers\AuthServiceProvider;
 use Acme\Providers\RoleServiceProvider;
 use Zapheus\Bridge\Silex\BridgeProvider;
 use Zapheus\Container\Container;
+use Zapheus\Provider\Config;
 
-$providers = array(new AuthServiceProvider, new RoleServiceProvider);
+// Add the service providers to the bridge ---
+$items = array(new AuthServiceProvider);
 
-$provider = new BridgeProvider((array) $providers);
+$items[] = new RoleServiceProvider;
 
-$container = $provider->register(new Container);
+$provider = new BridgeProvider($items);
+// -------------------------------------------
 
-$pimple = $container->get(BridgeProvider::CONTAINER);
+// Initialize the config and container ----
+$config = new Config;
+
+$app = new Container;
+
+$app->set(BridgeProvider::CONFIG, $config);
+
+$app = $provider->register($app);
+// ----------------------------------------
+
+$pimple = $app->get(BridgeProvider::CONTAINER);
 ```
 
 ## Changelog
