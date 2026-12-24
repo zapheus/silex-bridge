@@ -3,62 +3,97 @@
 namespace Zapheus\Bridge\Silex;
 
 use Zapheus\Bridge\Silex\Fixture\Providers\BlogServiceProvider;
+use Zapheus\Bridge\Silex\Fixture\Providers\ErrorServiceProvider;
 use Zapheus\Bridge\Silex\Fixture\Providers\UserServiceProvider;
 use Zapheus\Container\Container;
-use Zapheus\Provider\Configuration;
+use Zapheus\Provider\Config;
 
 /**
- * Bridge Provider Test
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class BridgeProviderTest extends \PHPUnit_Framework_TestCase
+class BridgeProviderTest extends Testcase
 {
     const BLOG_CONTROLLER = 'Zapheus\Bridge\Silex\Fixture\Controllers\BlogController';
 
-    /**
-     * @var \Zapheus\Container\WritableInterface
-     */
-    protected $container;
+    const USER_CONTROLLER = 'Zapheus\Bridge\Silex\Fixture\Controllers\UserController';
 
     /**
-     * Sets up the provider instance.
-     *
+     * @var \Zapheus\Contract\Container\Writable
+     */
+    protected $app;
+
+    /**
+     * @var \Zapheus\Contract\Provider\Provider
+     */
+    protected $self;
+
+    /**
      * @return void
      */
-    public function setUp()
+    public function test_passed_if_blog_controller_is_resolved()
     {
-        $data = array('silex' => array('user' => array()));
+        $app = $this->self->register($this->app);
 
-        $data['silex']['user']['paths'] = array();
+        /** @var \Pimple\Container */
+        $app = $app->get(BridgeProvider::CONTAINER);
 
-        $config = new Configuration((array) $data);
+        $expect = self::BLOG_CONTROLLER;
 
-        $instances = array(BridgeProvider::CONFIG => $config);
+        $actual = $app['blog'];
 
-        $this->container = new Container($instances);
+        $this->assertInstanceOf($expect, $actual);
     }
 
     /**
-     * Tests ProviderInterface::register.
-     *
      * @return void
      */
-    public function testRegisterMethod()
+    public function test_passed_if_user_controller_is_resolved()
     {
-        $providers = array(new UserServiceProvider, new BlogServiceProvider);
+        $app = $this->self->register($this->app);
 
-        $provider = new BridgeProvider((array) $providers);
+        /** @var \Pimple\Container */
+        $app = $app->get(BridgeProvider::CONTAINER);
 
-        $container = $provider->register($this->container);
+        $expect = self::USER_CONTROLLER;
 
-        $container = $container->get(BridgeProvider::CONTAINER);
+        $actual = $app['user'];
 
-        $expected = (string) self::BLOG_CONTROLLER;
+        $this->assertInstanceOf($expect, $actual);
+    }
 
-        $result = $container['blog'];
+    /**
+     * @return void
+     */
+    public function test_failed_if_provider_throws()
+    {
+        $exception = 'RuntimeException';
 
-        $this->assertInstanceOf($expected, $result);
+        $this->doExpectException($exception);
+
+        $items = array(new ErrorServiceProvider);
+
+        $self = new BridgeProvider($items);
+
+        $self->register($this->app);
+    }
+
+    /**
+     * @return void
+     */
+    protected function doSetUp()
+    {
+        $this->app = new Container;
+
+        $config = new Config;
+
+        $this->app->set(BridgeProvider::CONFIG, $config);
+
+        $items = array(new UserServiceProvider);
+
+        $items[] = new BlogServiceProvider;
+
+        $this->self = new BridgeProvider($items);
     }
 }

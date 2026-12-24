@@ -3,22 +3,21 @@
 namespace Zapheus\Bridge\Silex\Fixture\Controllers;
 
 /**
- * Blog Controller
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class BlogController
 {
     /**
-     * @var \Zapheus\Fixture\Http\Controllers\UserController $user
+     * @var \Zapheus\Bridge\Silex\Fixture\Controllers\UserController
      */
     protected $user;
 
     /**
      * Initializes the controller instance.
      *
-     * @param \Zapheus\Fixture\Http\Controllers\UserController $user
+     * @param \Zapheus\Bridge\Silex\Fixture\Controllers\UserController $user
      */
     public function __construct(UserController $user)
     {

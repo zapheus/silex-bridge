@@ -7,10 +7,9 @@ use Pimple\ServiceProviderInterface;
 use Zapheus\Bridge\Silex\Fixture\Controllers\UserController;
 
 /**
- * User Service Provider
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class UserServiceProvider implements ServiceProviderInterface
 {
@@ -18,6 +17,8 @@ class UserServiceProvider implements ServiceProviderInterface
      * Registers services on the given container.
      *
      * @param \Pimple\Container $pimple
+     *
+     * @return void
      */
     public function register(Container $pimple)
     {

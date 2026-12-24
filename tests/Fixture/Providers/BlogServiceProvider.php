@@ -7,10 +7,9 @@ use Pimple\ServiceProviderInterface;
 use Zapheus\Bridge\Silex\Fixture\Controllers\BlogController;
 
 /**
- * Blog Service Provider
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class BlogServiceProvider implements ServiceProviderInterface
 {
@@ -18,10 +17,15 @@ class BlogServiceProvider implements ServiceProviderInterface
      * Registers services on the given container.
      *
      * @param \Pimple\Container $pimple
+     *
+     * @return void
      */
     public function register(Container $pimple)
     {
-        $blog = new BlogController($pimple['user']);
+        /** @var \Zapheus\Bridge\Silex\Fixture\Controllers\UserController */
+        $user = $pimple['user'];
+
+        $blog = new BlogController($user);
 
         $pimple['blog'] = $blog;
     }
