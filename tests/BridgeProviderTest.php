@@ -32,6 +32,22 @@ class BridgeProviderTest extends Testcase
     /**
      * @return void
      */
+    public function test_failed_if_provider_throws()
+    {
+        $exception = 'RuntimeException';
+
+        $this->doExpectException($exception);
+
+        $items = array(new ErrorServiceProvider);
+
+        $self = new BridgeProvider($items);
+
+        $self->register($this->app);
+    }
+
+    /**
+     * @return void
+     */
     public function test_passed_if_blog_controller_is_resolved()
     {
         $app = $this->self->register($this->app);
@@ -61,22 +77,6 @@ class BridgeProviderTest extends Testcase
         $actual = $app['user'];
 
         $this->assertInstanceOf($expect, $actual);
-    }
-
-    /**
-     * @return void
-     */
-    public function test_failed_if_provider_throws()
-    {
-        $exception = 'RuntimeException';
-
-        $this->doExpectException($exception);
-
-        $items = array(new ErrorServiceProvider);
-
-        $self = new BridgeProvider($items);
-
-        $self->register($this->app);
     }
 
     /**
