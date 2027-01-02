@@ -1,8 +1,8 @@
 {
   "name": "zapheus/silex-bridge",
-  "description": "Silex Service Provider bridge for Zapheus framework.",
-  "keywords": ["bridge", "service provider", "silex", "zapheus"],
-  "homepage": "https://zapheus.github.io/silex-bridge/",
+  "description": "Silex bridge for Zapheus.",
+  "keywords": ["bridge", "silex", "zapheus"],
+  "homepage": "https://roug.in/zapheus",
   "license": "MIT",
   "authors":
   [
